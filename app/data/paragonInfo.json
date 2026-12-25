@@ -1,0 +1,15 @@
+{
+    "serviceClients": {
+        "name": ["United States Navy", "Military Sealift Command", "Commercial Marine and Offshore",
+    "NAVSEA", "MARMC", "United States Coast Guard", "SWARMC", "Ship Repair Contractor/Vendors"]
+    },
+    "servicesProvided": {
+        "name": ["Hydraulic crane and davit repair, removal, installation, and technical representative services", "Hydraulic crane preventative maintenance", "Hydraulic cylinder repair and testing",
+    "Hydraulic door and ramp repair", "Cargo handling equipment repair (5y inspection", "Pump and motor overhauls and alignments", "Mechanical equipment repair, removal, and installation", "Shipboard equipment inspections and operational testing", "Engineering services", "24/7 Emergency equipment repair globally", "Training programs", "009-90 support", "Operations support", "Remote technical support", "GFM Storage", "Hull and deck machinery"]
+    },
+    "paragonContact": {
+        "address": "3809 Cook Blvd., Chesapeake, VA 23323",
+        "phone": "757-937-3773",
+        "email": "rfq@paragonhydraulics.com"
+    }
+}
