@@ -27,9 +27,9 @@
                         <SectionHeader heading="General technical services" :style="'light'" />
                         <div class="flex flex-wrap lg:w-3/4 p-3 mt-3 lg:mt-5 lg:justify-center">
                             <ul class="flex-1 lg:flex lg:flex-wrap services-provided">
-                                <li v-for="service in servicesProvided" class="flex lg:items-start lg:w-1/2 mb-2 lg:mb-4 items-center text-base lg:text-3xl">
+                                <li v-for="(service, index) in servicesProvided.name" :key="index" class="flex lg:items-start lg:w-1/2 mb-2 lg:mb-4 items-center text-base lg:text-3xl">
                                     <Icon icon="iconamoon:shield-yes-bold" class="basis-[10%] w-auto text-base lg:text-2xl"/>
-                                    <span class="basis-[90%]">{{ service.name }}</span>
+                                    <span class="basis-[90%]">{{ service }}</span>
                                 </li>
                             </ul>
                         </div>
@@ -40,8 +40,8 @@
                                 </div>
                                 <div class="flex flex-wrap mt-4">
                                     <ul class="flex-1 lg:flex lg:flex-wrap clients text-center">
-                                        <li v-for="name in serviceClients" class="lg:w-1/4 py-2 lg:py-3 text-xl lg:text-2xl">
-                                            {{ name.name }}
+                                        <li v-for="(client, index) in serviceClients.name" :key="index" class="lg:w-1/4 py-2 lg:py-3 text-xl lg:text-2xl">
+                                            {{ client }}
                                         </li>
                                     </ul>
                                 </div>
@@ -56,35 +56,7 @@
 
 <script setup>
 import { Icon } from '@iconify/vue';
-
-const serviceClients = [
-                {name : "United States Navy"},
-                {name : "Military Sealift Command"},
-                {name : "Commercial Marine and Offshore"},
-                {name : "NAVSEA"},
-                {name : "MARMC"},
-                {name : "United States Coast Guard"},
-                {name : "SWARMC"},
-                {name : "Ship Repair Contractor/Vendors"},
-]
-const servicesProvided = [
-                {name : "Hydraulic crane and davit repair, removal, installation, and technical representative services"},
-                {name : "Hydraulic crane preventative maintenance"},
-                {name : "Hydraulic cylinder repair and testing"},
-                {name : "Hydraulic door and ramp repair"},
-                {name : "Cargo handling equipment repair (5y inspection)"},
-                {name : "Pump and motor overhauls and alignments"},
-                {name : "Mechanical equipment repair, removal, and installation"},
-                {name : "Shipboard equipment inspections and operational testing"},
-                {name : "Engineering services"},
-                {name : "24/7 Emergency equipment repair globally"},
-                {name : "Training programs"},
-                {name : "009-90 support"},
-                {name : "Operations support"},
-                {name : "Remote technical support"},
-                {name : "GFM Storage"},
-                {name : "Hull and deck machinery"},
-]
+import {servicesProvided, serviceClients} from './../data/paragonInfo.json'
 
 const config = useRuntimeConfig();
 const route = useRoute();

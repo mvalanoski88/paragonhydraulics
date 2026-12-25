@@ -14,7 +14,7 @@
                                 </p>
                             </div>
                             <div class="w-10/12 flex items-center">
-                                <p class="text-xl lg:text-4xl mb-2 lg:mb-0 uppercase text-left leading-snug">{{ address }}</p>
+                                <p class="text-xl lg:text-4xl mb-2 lg:mb-0 uppercase text-left leading-snug">{{ paragonContact.address }}</p>
                             </div>
                         </div>
                         <div class="flex flex-wrap items-center gap-1">
@@ -24,7 +24,7 @@
                                 </p>
                             </div>
                             <div class="w-10/12 flex items-center">
-                                <a class="text-2xl lg:text-4xl mb-2 lg:mb-0 uppercase text-left leading-snug" href="mailto:rfq@paragonhydraulics.com?subject=RFQ Request">rfq@paragonhydraulics.com</a>
+                                <a class="text-2xl lg:text-4xl mb-2 lg:mb-0 uppercase text-left leading-snug" href="mailto:rfq@paragonhydraulics.com?subject=RFQ Request">{{ paragonContact.email }}</a>
                             </div>
                         </div>
                         <div v-if="isDesktopOrTablet" class="flex flex-wrap items-center gap-1">
@@ -35,7 +35,7 @@
                             </div>
                             <div class="w-10/12 flex items-center">
                                 <p class="text-2xl lg:text-4xl mb-2 lg:mb-0 uppercase text-left leading-snug">
-                                    757-937-3773
+                                    {{ paragonContact.phone }}
                                 </p>
                             </div>
                         </div>
@@ -46,7 +46,7 @@
                                 </p>
                             </div>
                             <div class="w-10/12 flex items-center">
-                                <a class="text-2xl lg:text-4xl mb-2 lg:mb-4 uppercase text-left leading-snug" id="mobilePhone" href="tel:757-937-3773">757-937-3773</a>
+                                <a class="text-2xl lg:text-4xl mb-2 lg:mb-4 uppercase text-left leading-snug" id="mobilePhone" :href='`tel:${paragonContact.phone}`'>{{ paragonContact.phone }}</a>
                             </div>
                         </div>
                     </div>
@@ -80,9 +80,8 @@
 <script setup>
 import {ref, computed} from 'vue'
 import { Icon } from '@iconify/vue';
-import { inject } from 'vue';
+import {paragonContact} from './../data/paragonInfo.json'
 
-const address = inject('address')
 const loaded = ref(false)
 const config = useRuntimeConfig();
 const route = useRoute();

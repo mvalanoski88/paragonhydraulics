@@ -39,16 +39,16 @@
               <span class="md:text-right">
                 <a
                   class="no-underline"
-                  :href="!isDesktopOrTablet ? 'tel:757-937-3773' : null"
+                  :href="!isDesktopOrTablet ? `tel:${paragonContact.phone}` : null"
                 >
-                  757-937-3773
+                  {{ paragonContact.phone }}
                 </a>
                 |
                 <a
                   class="no-underline"
                   href="https://maps.app.goo.gl/HDFT6u3Lu4PESYWZA"
                 >
-                  {{ address }}
+                  {{ paragonContact.address }}
                 </a>
               </span>
             </div>
@@ -77,11 +77,10 @@
 </template>
 <script setup>
 import { Icon } from '@iconify/vue';
-import { inject } from 'vue';
+import {paragonContact} from './../data/paragonInfo.json'
 
 const config = useRuntimeConfig();
 const { isDesktopOrTablet } = useDevice()
-const address = inject('address')
 
 </script>
 <style scoped>

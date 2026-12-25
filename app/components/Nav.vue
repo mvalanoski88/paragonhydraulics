@@ -72,11 +72,11 @@
               v-if="$route.name != 'contactus'"
               class="mobile-menu-cta flex lg:hidden self-center mb-4 md:mb-0"
             >
-              <a href="tel:757-937-3773">
+              <a :href='`tel:${paragonContact.phone}`'>
                 <Icon icon="tabler:phone-call" />
               </a>
 
-              <a href="mailto:rfq@paragonhydraulics.com?subject=RFQ Request">
+              <a :href='`mailto:${paragonContact.email}?subject=RFQ Request`'>
                 <Icon icon="mdi:email-edit-outline" />
               </a>
             </li>
@@ -90,6 +90,7 @@
 </template>
 <script setup>
 import { ref, onMounted } from 'vue';
+import {paragonContact} from './../data/paragonInfo.json'
 import { Icon } from '@iconify/vue';
 
 const config = useRuntimeConfig()
